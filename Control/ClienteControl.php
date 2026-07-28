@@ -21,59 +21,40 @@
                    "<br>Data de Nascimento: ".$this->cliente->dataDeNascimento;
         }//fim do método
 
-        public function atualizarNome(int $codigo, string $nome):string
+        public function atualizarNome(string $nome):string
         {
-            if($this->cliente->codigo == $codigo){
-                $this->cliente->nome = $nome;
-                return "Nome atualizado com sucesso!";
-            }else{
-                return "Nome não atualizado!";
-            }
+            $this->cliente->nome = $nome;
+            return "$nome, atualizado com sucesso!";
         }//fim do atualizarNome
 
-        public function atualizarEndereco(int $codigo, string $endereco):string
+        public function atualizarEndereco(string $endereco):string
         {
-            if($this->cliente->codigo == $codigo){
-                $this->cliente->endereco = $endereco;
-                return "Endereço atualizado com sucesso!";
-            }else{
-                return "Endereço não atualizado!";
-            }
+            $this->cliente->endereco = $endereco;
+            return "$endereco, atualizado com sucesso!";
         }//fim do atualizarEndereço
 
         
-        public function atualizarTelefone(int $codigo, string $telefone):string
+        public function atualizarTelefone(string $telefone):string
         {
-            if($this->cliente->codigo == $codigo){
-                $this->cliente->telefone = $telefone;
-                return "Telefone atualizado com sucesso!";
-            }else{
-                return "Telefone não atualizado!";
-            }
+            $this->cliente->telefone = $telefone;
+            return "$telefone, atualizado com sucesso!";
         }//fim do atualizarTelefone
 
-        public function atualizarData(int $codigo, string $data):string
+        public function atualizarData(string $data):string
         {
-            if($this->cliente->codigo == $codigo){
-                $this->cliente->dataDeNascimento = $data;
-                return "Data de Nascimento atualizado com sucesso!";
-            }else{
-                return "Data de Nascimento não atualizado!";
-            }
+            $this->cliente->dataDeNascimento = $data;
+            return "Data de Nascimento atualizado com sucesso!";
         }//fim do atualizarDataDeNascimento
 
-        public function excluir(int $codigo):string
+        public function excluir():int
         {
-            if($this->cliente->codigo == $codigo){
-                $this->cliente->codigo           = 0;
-                $this->cliente->nome             = "";
-                $this->cliente->telefone         = "";
-                $this->cliente->endereco         = "";
-                $this->cliente->dataDeNascimento = "";
-                return "Cliente $codigo excluído com sucesso!";
-            }else{
-                return "Cliente $codigo não encontrado!";
-            }
+            $cod = $this->cliente->codigo;
+            $this->cliente->codigo           = 0;
+            $this->cliente->nome             = "";
+            $this->cliente->telefone         = "";
+            $this->cliente->endereco         = "";
+            $this->cliente->dataDeNascimento = "";
+            return 1;
         }//fim do excluir
     }//fim da classe Control
 ?>

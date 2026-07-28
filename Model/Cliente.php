@@ -7,7 +7,7 @@
         private string   $nome;
         private string   $telefone;
         private string   $endereco;
-        private string $dataDeNascimento;
+        private string   $dataDeNascimento;
 
         //Primeira Coisa: Criar um Construtor
         public function __construct(int $codigo, string $nome, string $telefone, 
@@ -23,12 +23,12 @@
         //Métodos GETs e SETs
         public function __get(string $dados):mixed
         {
-            return $dados;
+            return $this->$dados;
         }//fim do get
 
         public function __set(string $variavel, string $novoDado):void
         {
-            $this->variavel = $novoDado;
+            $this->$variavel = $novoDado;
         }//fim set
    }//fim da classe
 ?>

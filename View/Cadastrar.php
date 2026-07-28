@@ -32,7 +32,8 @@
 
         <button type="submit">Cadastrar
             <?php 
-                //Coletando os dados
+                session_start();
+                //Coletando os dados             
                 if(isset($_POST['codigo'])){
                     $codigo           = $_POST['codigo'];
                     $nome             = $_POST['nome'];
@@ -40,8 +41,10 @@
                     $endereco         = $_POST['endereco'];
                     $dataDeNascimento = $_POST['dataDeNascimento'];
                     //Passando no objeto Cliente
-                    $cliente = new Cliente($codigo, $nome, $telefone, $endereco, $dataDeNascimento);
-                    $controle = new Control($cliente);
+                    $cliente = new Cliente($codigo, $nome, $telefone, $endereco, $dataDeNascimento);                   
+                    //A sessão pode ser utilizada para transferir dados de uma tela para outra
+                    //Transferindo o Objeto Todo
+                    $_SESSION["cliente"] = $cliente;
                 }
             ?>
         </button>
@@ -49,7 +52,7 @@
     <?php
         if(isset($_POST['codigo']))
         {
-            echo $controle->consultarCliente();
+            echo "Cadastrado com sucesso!";
         }else{
             echo "Preencha os campos!";
         }

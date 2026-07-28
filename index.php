@@ -11,8 +11,8 @@
 <body>
     <h1>Página Inicial</h1>
     <a href="view/cadastrar.php"><button>Cadastrar</button></a>
-    <a href=""><button>Consultar</button></a>
-    <a href=""><button>Atualizar</button></a>
-    <a href=""><button>Excluir</button></a>
+    <a href="view/consultar.php"><button>Consultar</button></a>
+    <a href="view/atualizar.php"><button>Atualizar</button></a>
+    <a href="view/excluir.php"><button>Excluir</button></a>
 </body>
 </html>
