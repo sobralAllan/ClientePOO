@@ -1,9 +1,17 @@
 <?php
     namespace Projeto\ti23t\View;
+    require_once('../DAO/Cadastrar.php');
+    require_once('../DAO/Conexao.php');
     require_once('../Model/Cliente.php');
     require_once('../Control/ClienteControl.php');
     use Projeto\ti23t\Model\Cliente;
     use Projeto\ti23t\Control\Control;
+    use Projeto\ti23t\DAO\Conexao;
+    use Projeto\ti23t\DAO\Cadastrar;
+
+    $conexao = new Conexao();
+    $inserir = new Cadastrar();
+    $mensagem = "";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -15,9 +23,6 @@
 <body>
     <h1>Cadastrar Cliente</h1>
     <form method="POST">
-        <label>Código:</label>
-        <input type="number" name="codigo" id="codigo"/><br><br>
-
         <label>Nome:</label>
         <input type="text" name="nome" id="nome"/><br><br>
 
@@ -34,25 +39,25 @@
             <?php 
                 session_start();
                 //Coletando os dados             
-                if(isset($_POST['codigo'])){
-                    $codigo           = $_POST['codigo'];
+                if(isset($_POST['nome'])){
                     $nome             = $_POST['nome'];
                     $telefone         = $_POST['telefone'];
                     $endereco         = $_POST['endereco'];
                     $dataDeNascimento = $_POST['dataDeNascimento'];
-                    //Passando no objeto Cliente
-                    $cliente = new Cliente($codigo, $nome, $telefone, $endereco, $dataDeNascimento);                   
-                    //A sessão pode ser utilizada para transferir dados de uma tela para outra
-                    //Transferindo o Objeto Todo
-                    $_SESSION["cliente"] = $cliente;
+                    
+                    $mensagem = $inserir->cadastrarCliente($conexao,
+                                                           $nome,
+                                                           $telefone,
+                                                           $endereco,
+                                                           $dataDeNascimento);
                 }
             ?>
         </button>
     </form>
     <?php
-        if(isset($_POST['codigo']))
+        if(isset($_POST['nome']))
         {
-            echo "Cadastrado com sucesso!";
+            echo $mensagem;
         }else{
             echo "Preencha os campos!";
         }
