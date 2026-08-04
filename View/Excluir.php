@@ -2,13 +2,17 @@
     namespace Projeto\ti23t\View;
     require_once('../Model/Cliente.php');
     require_once('../Control/ClienteControl.php');
+    require_once('../DAO/Conexao.php');
+    require_once('../DAO/Excluir.php');
     use Projeto\ti23t\Model\Cliente;
     use Projeto\ti23t\Control\Control;
-    //Iniciar a sessão
-    session_start();
-    $clienteRecuperado = $_SESSION["cliente"];
-    $controle = new Control($clienteRecuperado);//Para acessar os métodos de atualização
-    $resultado = 0;//Instanciar ou Setar o valor inicial
+    use Projeto\ti23t\DAO\Conexao;
+    use Projeto\ti23t\DAO\Excluir;
+
+    //Instanciar 
+    $conexao   = new Conexao();
+    $excluir   = new Excluir();
+    $resultado = "";
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -19,21 +23,18 @@
 </head>
 <body>
     <h1>Excluir Cliente</h1>
-    <?php echo "Deseja excluir o cliente: ".$clienteRecuperado->codigo."?"?>
     <form method="POST">
+        <label>Código</label>
+        <input type="number" name="codigo" id="codigo"/>
+        <br><br>
         <button type="submit">Excluir
             <?php
-                
-                $resultado = $controle->excluir();   
+                $resultado = $excluir->excluirCliente($conexao, $_POST['codigo']);
             ?>
         </button>   
     </form>
     <?php
-        if($resultado == 1){
-            echo "Excluído com sucesso!";
-        }else{
-            echo "Aperte o botão para confirmar a exclusão!";
-        }
+        echo $resultado; 
     ?>
     <a href="../index.php"><button>Voltar</button></a>
 </body>
